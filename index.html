@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Посмотри в окно — вид из окна в разных городах и в разное время суток.">
+  <meta name="theme-color" content="#1d2830">
+  <title>Посмотри в окно</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#viewer">К окну</a>
+
+  <header class="masthead">
+    <div class="shell masthead__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">◫</span>
+        <span class="brand__text">Посмотри<br>в окно</span>
+      </a>
+      <nav class="masthead__nav" aria-label="Навигация">
+        <a class="masthead__link" href="#viewer">Окно</a>
+        <a class="masthead__link" href="#notes">Что видно</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="shell intro__grid">
+        <div>
+          <p class="kicker">интерактивный вид</p>
+          <h1 class="intro__title">Посмотри<br>в окно</h1>
+        </div>
+        <p class="intro__lead">
+          Выберите город и время суток. Окно покажет вид, а подпись расскажет,
+          что происходит на улице прямо сейчас.
+        </p>
+      </div>
+    </section>
+
+    <section class="viewer shell" id="viewer" aria-labelledby="viewer-caption">
+      <div class="window" id="window" data-city="ekb" data-time="day">
+        <div class="window__frame" aria-hidden="true">
+          <span class="window__sash window__sash--left"></span>
+          <span class="window__sash window__sash--right"></span>
+          <span class="window__handle"></span>
+          <span class="window__sill"></span>
+        </div>
+
+        <div class="scene" aria-hidden="true">
+          <span class="scene__sun"></span>
+          <span class="scene__moon"></span>
+          <span class="scene__stars"></span>
+
+          <span class="scene__skyline">
+            <i class="scene__building scene__building--1"></i>
+            <i class="scene__building scene__building--2"></i>
+            <i class="scene__building scene__building--3"></i>
+            <i class="scene__building scene__building--4"></i>
+            <i class="scene__building scene__building--5"></i>
+            <i class="scene__building scene__building--6"></i>
+          </span>
+
+          <span class="scene__ground"></span>
+          <span class="scene__tree scene__tree--1"></span>
+          <span class="scene__tree scene__tree--2"></span>
+          <span class="scene__lamp"></span>
+
+          <span class="scene__rain"></span>
+          <span class="scene__snow"></span>
+        </div>
+
+        <p class="viewer__caption" id="viewer-caption" aria-live="polite">
+          Екатеринбург, день: во дворе играют дети, работает кофейня на углу.
+        </p>
+
+        <div class="viewer__badge" aria-hidden="true">
+          <span id="badge-city">ЕКБ</span>
+          <span id="badge-time">ДЕНЬ</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="controls">
+          <fieldset class="controls__group">
+            <legend class="controls__legend">Город</legend>
+            <div class="chips" role="group" aria-label="Выбор города">
+              <button class="chip" type="button" data-city="ekb" aria-pressed="true">Екатеринбург</button>
+              <button class="chip" type="button" data-city="spb" aria-pressed="false">Санкт-Петербург</button>
+              <button class="chip" type="button" data-city="nsk" aria-pressed="false">Новосибирск</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="controls__group">
+            <legend class="controls__legend">Время суток</legend>
+            <div class="chips" role="group" aria-label="Выбор времени суток">
+              <button class="chip" type="button" data-time="morning" aria-pressed="false">Утро</button>
+              <button class="chip" type="button" data-time="day" aria-pressed="true">День</button>
+              <button class="chip" type="button" data-time="evening" aria-pressed="false">Вечер</button>
+              <button class="chip" type="button" data-time="night" aria-pressed="false">Ночь</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <button class="random" type="button" id="random-view">
+          <span class="random__icon" aria-hidden="true">⟳</span>
+          Случайный вид
+        </button>
+
+        <section class="notes" id="notes" aria-labelledby="notes-title">
+          <h2 class="notes__title" id="notes-title">Что видно из окна</h2>
+          <ul class="notes__list" id="notes-list">
+            <li class="notes__item">Трамвайная остановка в двух минутах ходьбы.</li>
+            <li class="notes__item">Булочная открывается в семь утра.</li>
+            <li class="notes__item">Во дворе есть площадка и велопарковка.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="shell page-footer__inner">
+      <p>Вид из окна — маленькая машина времени.</p>
+      <a class="page-footer__link" href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
