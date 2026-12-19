@@ -9,7 +9,9 @@ html {
 }
 
 .page {
-  inline-size: 1200px;
+  inline-size: 100%;
+  min-inline-size: 1140px;
+  min-block-size: 570px;
   block-size: 100%;
   margin: auto;
   color: #fff;
